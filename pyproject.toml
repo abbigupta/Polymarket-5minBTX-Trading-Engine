@@ -1,0 +1,33 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "btc-quant-terminal"
+version = "0.1.0"
+description = "Manual Polymarket BTC quantitative trading terminal"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6-Essentials>=6.8",
+    "pyqtgraph>=0.13.7",
+    "numpy>=2.0",
+    "websockets>=14.0",
+    "python-dotenv>=1.0",
+    "polymarket-us>=2.4,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pybind11>=2.13"]
+ml = ["lightgbm>=4.5", "pandas>=2.2", "scikit-learn>=1.5", "joblib>=1.4", "pyarrow>=17"]
+live = ["polymarket-client>=0.15,<0.16"]
+
+[project.scripts]
+btc-quant-terminal = "gui.app:main"
+
+[tool.scikit-build]
+wheel.packages = ["gui", "market_data", "storage", "trading", "replay", "ml", "config"]
+build-dir = "build/{wheel_tag}"
+cmake.build-type = "Release"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

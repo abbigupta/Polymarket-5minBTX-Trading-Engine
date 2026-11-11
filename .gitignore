@@ -1,0 +1,15 @@
+.venv/
+.env
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+data/*.db
+data/*.db-*
+data/*.log*
+data/*.parquet
+data/models/
+data/us-history-*.json
